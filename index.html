@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROShop — Ragnarok Online Store</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-icon">⚔️</div>
+      <div>
+        <div class="logo-text">ROShop</div>
+        <div class="logo-sub">Ragnarok Online Store</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home')">🏠 หน้าแรก</button>
+      <button class="nav-btn" onclick="showPage('shop')">🛒 ร้านค้า</button>
+      <button class="nav-btn" onclick="showPage('orders')">📦 คำสั่งซื้อ</button>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 ตะกร้า
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 ตะกร้าสินค้า</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">⭐ Ragnarok Online Official Store</div>
+        <h1>ร้านค้าไอเทมเกม<br><span>Ragnarok Online</span></h1>
+        <p>ไอเทมหายาก Card สกิน Costume รหัสเติมเกม และ Zeny พรีเมียม<br>รับไอเทมทันที ตลอด 24 ชั่วโมง</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('shop')">🛒 เลือกซื้อสินค้า</button>
+          <button class="btn-outline" onclick="scrollToPromo()">🎮 ดูโปรโมชั่น</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-strip">
+      <div class="promo-item"><i class="ti ti-bolt"></i> ส่งรหัสทันที 24/7</div>
+      <div class="promo-item"><i class="ti ti-shield-check"></i> ไอเทมแท้ 100%</div>
+      <div class="promo-item"><i class="ti ti-gift"></i> ซื้อครบ 500฿ แถมฟรี!</div>
+      <div class="promo-item"><i class="ti ti-headset"></i> Support ตลอด 24 ชม.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="title-icon">🔥</div>
+          <h2>สินค้าขายดี</h2>
+        </div>
+        <button class="see-all" onclick="showPage('shop')">ดูทั้งหมด →</button>
+      </div>
+      <div class="product-grid" id="bestsellerGrid"></div>
+    </div>
+
+    <div class="category-section">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="title-icon">📂</div>
+            <h2>หมวดหมู่สินค้า</h2>
+          </div>
+        </div>
+        <div class="category-grid" id="homeCatGrid"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="title-icon">✨</div>
+          <h2>สินค้าใหม่ล่าสุด</h2>
+        </div>
+        <button class="see-all" onclick="showPage('shop')">ดูทั้งหมด →</button>
+      </div>
+      <div class="product-grid" id="newArrivalsGrid"></div>
+    </div>
+
+    <div class="section" id="promoSection">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="title-icon">🏷️</div>
+          <h2>โปรโมชั่นพิเศษ</h2>
+        </div>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card" style="background:linear-gradient(135deg,#8B1A1A,#C0392B)">
+          <div class="promo-emoji">💎</div>
+          <div class="promo-title">แพ็ค Premium Card</div>
+          <div class="promo-desc">ซื้อ Card หายาก 3 ใบ แถมฟรี 1 ใบ เฉพาะเดือนนี้เท่านั้น!</div>
+          <button class="btn-primary" style="font-size:12px;padding:9px 18px" onclick="showPage('shop')">ดูสินค้า</button>
+        </div>
+        <div class="promo-card" style="background:linear-gradient(135deg,#5B2D8E,#8E44AD)">
+          <div class="promo-emoji">⚡</div>
+          <div class="promo-title">Zeny Bundle Deal</div>
+          <div class="promo-desc">เติม Zeny 10M รับ Bonus 1.5M ฟรี! ใช้ได้ทุก Server</div>
+          <button class="btn-primary" style="font-size:12px;padding:9px 18px" onclick="filterAndGo('zeny')">ดู Zeny Pack</button>
+        </div>
+        <div class="promo-card" style="background:linear-gradient(135deg,#1A3A6B,#2980B9)">
+          <div class="promo-emoji">🎨</div>
+          <div class="promo-title">Costume Sale!</div>
+          <div class="promo-desc">ชุด Exclusive ลดสูงสุด 40% จำนวนจำกัด รีบก่อนหมด!</div>
+          <button class="btn-primary" style="font-size:12px;padding:9px 18px" onclick="filterAndGo('skin')">ดู Costume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-shop">
+    <div class="page-header">
+      <h2>🛒 ร้านค้าทั้งหมด</h2>
+      <p>Card หายาก · Equipment · Zeny Pack · Skin/Costume · รหัสเกม</p>
+    </div>
+    <div class="section">
+      <div class="cats" id="shopCats"></div>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <div class="filter-label">ราคา (฿) ต่ำสุด</div>
+          <input class="price-input" id="minPrice" type="number" placeholder="0" value="0">
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">ราคา (฿) สูงสุด</div>
+          <input class="price-input" id="maxPrice" type="number" placeholder="9999" value="9999">
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">หมวดหมู่</div>
+          <select class="filter-select" id="brandFilter" onchange="applyFilters()">
+            <option value="">ทั้งหมด</option>
+            <option value="card">Card</option>
+            <option value="item">Equipment</option>
+            <option value="zeny">Zeny</option>
+            <option value="skin">Skin/Costume</option>
+            <option value="code">รหัสเกม</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">เรียงลำดับ</div>
+          <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+            <option value="popular">ความนิยม</option>
+            <option value="new">ใหม่ล่าสุด</option>
+            <option value="price-asc">ราคา ต่ำ → สูง</option>
+            <option value="price-desc">ราคา สูง → ต่ำ</option>
+          </select>
+        </div>
+        <button class="btn-primary filter-btn" onclick="applyFilters()">
+          <i class="ti ti-search"></i> กรอง
+        </button>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="result-count" id="resultCount">กำลังโหลด...</div>
+      <div class="product-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-checkout">
+    <div class="page-header">
+      <h2>💳 ชำระเงิน</h2>
+      <p>กรอกข้อมูลผู้ซื้อและเลือกวิธีชำระเงิน</p>
+    </div>
+    <div class="checkout-wrap">
+      <div>
+        <div class="form-card">
+          <div class="form-card-title">
+            <i class="ti ti-user-circle" style="font-size:20px;color:#C8960C"></i> ข้อมูลผู้ซื้อ
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">ชื่อ</label>
+              <input class="form-input" id="firstName" type="text" placeholder="ชื่อจริง">
+            </div>
+            <div class="form-group">
+              <label class="form-label">นามสกุล</label>
+              <input class="form-input" id="lastName" type="text" placeholder="นามสกุล">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">อีเมล / Discord ID</label>
+            <input class="form-input" id="email" type="email" placeholder="สำหรับส่งรหัสและแจ้งสถานะออเดอร์">
+          </div>
+          <div class="form-group">
+            <label class="form-label">เบอร์โทรศัพท์</label>
+            <input class="form-input" id="phone" type="tel" placeholder="0XX-XXX-XXXX">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อ Character และ Server ในเกม</label>
+            <input class="form-input" id="charName" type="text" placeholder="เช่น KnightOfLight | Server: Odin">
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-title">
+            <i class="ti ti-credit-card" style="font-size:20px;color:#C8960C"></i> วิธีชำระเงิน
+          </div>
+          <div class="payment-options">
+            <label class="payment-opt selected" onclick="selectPayment(this,'transfer')">
+              <input type="radio" name="payment" value="transfer" checked>
+              <div class="payment-icon" style="background:#e8f5e9">🏦</div>
+              <div>
+                <div class="payment-name">โอนเงินธนาคาร</div>
+                <div class="payment-desc">กสิกร · SCB · กรุงเทพ · กรุงไทย · ไทยพาณิชย์</div>
+              </div>
+            </label>
+            <label class="payment-opt" onclick="selectPayment(this,'qr')">
+              <input type="radio" name="payment" value="qr">
+              <div class="payment-icon" style="background:#e3f2fd">📱</div>
+              <div>
+                <div class="payment-name">QR Code ธนาคาร</div>
+                <div class="payment-desc">สแกนจ่ายผ่านแอปธนาคารได้ทุกธนาคาร</div>
+              </div>
+            </label>
+            <label class="payment-opt" onclick="selectPayment(this,'promptpay')">
+              <input type="radio" name="payment" value="promptpay">
+              <div class="payment-icon" style="background:#f3e5f5">⚡</div>
+              <div>
+                <div class="payment-name">พร้อมเพย์ (PromptPay)</div>
+                <div class="payment-desc">โอนผ่านเบอร์โทรศัพท์หรือเลขบัตรประชาชน</div>
+              </div>
+            </label>
+          </div>
+          <div class="qr-box" id="qrBox">
+            <div class="qr-title">📱 สแกน QR ชำระเงิน</div>
+            <div class="qr-subtitle">ใช้แอปธนาคารสแกนเพื่อชำระ</div>
+            <div class="qr-img">⬛ QR Code<br>พร้อมเพย์<br>0XX-XXX-XXXX</div>
+            <div class="qr-footer">ยอดที่ต้องชำระแสดงหลังยืนยันออเดอร์</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-summary-box">
+        <h3>📋 สรุปคำสั่งซื้อ</h3>
+        <div id="checkoutItems"></div>
+        <div id="checkoutSummary"></div>
+        <button class="place-order-btn" onclick="placeOrder()">✅ ยืนยันคำสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-orders">
+    <div class="page-header">
+      <h2>📦 ประวัติคำสั่งซื้อ</h2>
+      <p>ติดตามสถานะและดูรายละเอียดคำสั่งซื้อของคุณ</p>
+    </div>
+    <div class="orders-wrap" id="ordersContainer"></div>
+  </div>
+
+  <div class="page" id="page-success">
+    <div class="success-page">
+      <div class="success-icon">✅</div>
+      <h2>สั่งซื้อสำเร็จ! 🎉</h2>
+      <p>ขอบคุณที่ใช้บริการ ROShop!<br>ทีมงานจะส่งรหัสและไอเทมให้ทางอีเมลภายใน 15 นาที</p>
+      <div class="success-detail-box" id="successDetails"></div>
+      <div class="success-btns">
+        <button class="btn-primary" onclick="showPage('home')">🏠 กลับหน้าแรก</button>
+        <button class="btn-outline" onclick="showPage('orders')">📦 ดูคำสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
